@@ -1,6 +1,6 @@
-# 🚀 turbochemtank.github.io
+# turbochemtank.github.io
 
-我的个人网站 + 博客，基于 [Astro](https://astro.build) 构建，托管在 GitHub Pages。
+我的个人网站，基于 [Astro](https://astro.build) 构建，托管在 GitHub Pages。
 
 ## 本地开发
 
@@ -23,24 +23,9 @@ npm run deploy
 
 ```
 src/
-├── components/     # 复用组件（导航、卡片、页脚）
-├── content/
-│   └── blog/       # 博客文章（Markdown）
+├── components/     # 复用组件（导航、页脚）
 ├── layouts/        # 页面布局
 ├── pages/          # 路由页面
 ├── styles/         # 全局样式
-└── consts.ts       # 站点信息、项目列表、兴趣标签
-```
-
-## 写文章
-
-在 `src/content/blog/` 下新建 `.md` 文件即可，frontmatter 格式：
-
-```yaml
----
-title: "文章标题"
-description: "一句话简介"
-pubDate: 2026-12-22
-tags: ["标签1", "标签2"]
----
+└── consts.ts       # 站点信息
 ```
