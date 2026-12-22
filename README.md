@@ -13,7 +13,11 @@ npm run preview    # 预览构建产物
 
 ## 部署
 
-推送到 `main` 分支后，GitHub Actions 会自动构建并部署（见 `.github/workflows/deploy.yml`）。
+```bash
+npm run deploy
+```
+
+会先 `astro build` 构建站点，再把 `dist/` 发布到 `gh-pages` 分支，GitHub Pages 会自动上线到 <https://turbochemtank.github.io>。
 
 ## 目录结构
 

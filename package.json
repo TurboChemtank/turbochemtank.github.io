@@ -7,9 +7,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy": "astro build && gh-pages -d dist"
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
