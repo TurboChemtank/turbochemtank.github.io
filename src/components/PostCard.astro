@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const date = post.data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+const href = `/blog/${post.id}/`;
+---
+
+<a class="post-card card" href={href}>
+  <div class="post-meta">
+    <time datetime={post.data.pubDate.toISOString()}>{date}</time>
+    {post.data.tags?.slice(0, 2).map((tag) => <span class="post-tag">#{tag}</span>)}
+  </div>
+  <h3 class="post-title">{post.data.title}</h3>
+  <p class="post-desc">{post.data.description}</p>
+</a>
+
+<style>
+  .post-card {
+    display: block;
+    padding: 24px;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+  }
+  .post-tag {
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .post-title {
+    margin: 10px 0 8px;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .post-desc {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+</style>

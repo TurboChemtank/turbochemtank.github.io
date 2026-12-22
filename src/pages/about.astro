@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE, INTERESTS } from '../consts';
+---
+
+<Layout title="关于">
+  <section class="section">
+    <div class="container narrow">
+      <h1 class="page-title">关于我 <span class="gradient-text">· About</span></h1>
+      <p class="lead">
+        你好，我是 <strong>{SITE.title}</strong>，一个喜欢把「玩」和「写代码」结合起来的人。
+      </p>
+
+      <div class="card body-card">
+        <p>我主要在这些方向上投入时间：</p>
+        <div class="chips">
+          {INTERESTS.map((i) => (
+            <span class="chip">{i.emoji} {i.label}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="card body-card">
+        <h2>🔧 这个网站</h2>
+        <p>
+          由 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 构建，
+          托管在 GitHub Pages 上。偶尔会在这里写一点心得、记录折腾过程。
+        </p>
+      </div>
+
+      <div class="card body-card">
+        <h2>📬 联系我</h2>
+        <div class="contact-links">
+          <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
+          {SITE.email && <a class="btn btn-ghost" href={`mailto:${SITE.email}`}>发邮件</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .narrow {
+    max-width: 720px;
+  }
+  .page-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    margin: 0 0 12px;
+  }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+  }
+  .body-card {
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .body-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+  }
+  .body-card p {
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+  }
+  .body-card a {
+    color: var(--coral);
+    font-weight: 600;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .contact-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+</style>

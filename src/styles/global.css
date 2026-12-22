@@ -1,0 +1,213 @@
+:root {
+  --bg: #fbf6f1;
+  --card: #ffffff;
+  --ink: #2a2833;
+  --ink-soft: #6f6b7d;
+  --line: #efe4db;
+
+  --coral: #ff5d5d;
+  --orange: #ff8a3d;
+  --amber: #ffb02e;
+  --teal: #16c0a8;
+  --blue: #3b8dff;
+  --purple: #8a5cff;
+  --pink: #ff6fa5;
+
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(42, 40, 51, 0.06);
+  --shadow: 0 12px 34px rgba(42, 40, 51, 0.09);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 彩色背景光斑 */
+.blobs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+.blob-1 { width: 420px; height: 420px; background: var(--coral); top: -120px; left: -80px; }
+.blob-2 { width: 380px; height: 380px; background: var(--amber); top: 60px; right: -100px; }
+.blob-3 { width: 360px; height: 360px; background: var(--teal); bottom: -120px; left: 30%; }
+.blob-4 { width: 300px; height: 300px; background: var(--purple); bottom: 10%; right: 15%; }
+
+.container {
+  width: min(1080px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--coral), var(--orange) 35%, var(--amber) 65%, var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section {
+  padding: 72px 0;
+}
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.section-sub {
+  color: var(--ink-soft);
+  margin: 0 0 36px;
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.btn-ghost {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+/* 项目语言徽标颜色 */
+.lang-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.badge-blue   { background: #e3efff; color: var(--blue); }
+.badge-purple { background: #efe7ff; color: var(--purple); }
+.badge-teal   { background: #dcf7f2; color: var(--teal); }
+.badge-orange { background: #fff0da; color: var(--orange); }
+.badge-coral  { background: #ffe3e1; color: var(--coral); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* 文章排版 */
+.prose h1,
+.prose h2,
+.prose h3 {
+  line-height: 1.35;
+  margin: 1.6em 0 0.6em;
+}
+.prose h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--line);
+}
+.prose p {
+  margin: 0.9em 0;
+}
+.prose code {
+  background: #f3ece6;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.prose pre {
+  background: #2a2833;
+  color: #f5f2ee;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: transparent;
+  color: inherit;
+}
+.prose a {
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose blockquote {
+  margin: 1em 0;
+  padding: 2px 18px;
+  border-left: 4px solid var(--amber);
+  background: #fff7e8;
+  border-radius: 0 12px 12px 0;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
