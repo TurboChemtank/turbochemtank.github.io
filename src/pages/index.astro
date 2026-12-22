@@ -12,37 +12,25 @@ const latest = posts.slice(0, 3);
 ---
 
 <Layout>
-  <!-- Hero -->
   <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <p class="hero-hello">👋 你好，我是</p>
-        <h1 class="hero-title">
-          <span class="gradient-text">{SITE.title}</span>
-        </h1>
-        <p class="hero-tagline">{SITE.tagline}</p>
-        <p class="hero-desc">
-          这里是我的小角落，用来记录算法、机器学习、TRPG 跑团，以及各种折腾出来的小工具。
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="/blog/">📖 看看博客</a>
-          <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener">GitHub →</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="floating e1">🧩</span>
-        <span class="floating e2">🎲</span>
-        <span class="floating e3">🤖</span>
-        <span class="floating e4">💻</span>
+    <div class="container">
+      <p class="hero-hello">👋 你好，我是</p>
+      <h1 class="hero-title">{SITE.title}</h1>
+      <p class="hero-tagline">{SITE.tagline}</p>
+      <p class="hero-desc">
+        这里是我的小角落，用来记录算法、机器学习、TRPG 跑团，以及各种折腾出来的小工具。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/blog/">看看博客</a>
+        <a class="btn btn-ghost" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
 
-  <!-- 兴趣 -->
   <section class="section">
     <div class="container">
       <h2 class="section-title">我感兴趣的事</h2>
-      <p class="section-sub">几个让我持续投入的方向 👇</p>
+      <p class="section-sub">几个让我持续投入的方向</p>
       <div class="chips">
         {INTERESTS.map((i) => (
           <span class="chip">{i.emoji} {i.label}</span>
@@ -51,8 +39,7 @@ const latest = posts.slice(0, 3);
     </div>
   </section>
 
-  <!-- 精选项目 -->
-  <section class="section section-alt">
+  <section class="section">
     <div class="container">
       <h2 class="section-title">精选项目</h2>
       <p class="section-sub">一些开源仓库和正在折腾的小东西（<a href={SITE.github} target="_blank" rel="noopener">全部在 GitHub</a>）</p>
@@ -62,11 +49,10 @@ const latest = posts.slice(0, 3);
     </div>
   </section>
 
-  <!-- 最新博客 -->
   <section class="section">
     <div class="container">
       <h2 class="section-title">最近写的</h2>
-      <p class="section-sub"><a href="/blog/">查看全部文章 →</a></p>
+      <p class="section-sub"><a href="/blog/">查看全部文章</a></p>
       <div class="grid">
         {latest.map((post) => <PostCard post={post} />)}
       </div>
@@ -76,79 +62,46 @@ const latest = posts.slice(0, 3);
 
 <style>
   .hero {
-    padding: 96px 0 72px;
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    align-items: center;
-    gap: 48px;
+    padding: 88px 0 64px;
   }
   .hero-hello {
     margin: 0 0 4px;
     color: var(--ink-soft);
-    font-weight: 600;
+    font-weight: 500;
   }
   .hero-title {
-    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
     margin: 0;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.02em;
-    font-weight: 900;
+    font-weight: 700;
   }
   .hero-tagline {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin: 16px 0 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 14px 0 8px;
   }
   .hero-desc {
     color: var(--ink-soft);
-    max-width: 30em;
-    margin: 0 0 28px;
+    max-width: 32em;
+    margin: 0 0 26px;
   }
   .hero-actions {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
   }
-  .hero-art {
-    position: relative;
-    height: 260px;
-  }
-  .floating {
-    position: absolute;
-    font-size: 3.4rem;
-    animation: float 5s ease-in-out infinite;
-  }
-  .e1 { top: 0; left: 8%; animation-delay: 0s; }
-  .e2 { top: 40px; right: 6%; animation-delay: 0.8s; }
-  .e3 { bottom: 0; left: 16%; animation-delay: 1.6s; }
-  .e4 { bottom: 30px; right: 26%; animation-delay: 2.4s; }
-
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
   }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-  }
-  .section-alt {
-    background: rgba(255, 255, 255, 0.35);
+    gap: 18px;
   }
   .section-sub a {
-    color: var(--coral);
-    font-weight: 600;
-  }
-
-  @media (max-width: 800px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-    }
-    .hero-art {
-      display: none;
-    }
+    color: var(--accent);
   }
 </style>

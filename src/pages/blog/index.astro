@@ -11,7 +11,7 @@ const posts = (await getCollection('blog')).sort(
 <Layout title="博客">
   <section class="section">
     <div class="container narrow">
-      <h1 class="page-title">博客 <span class="gradient-text">· Blog</span></h1>
+      <h1 class="page-title">博客 · Blog</h1>
       <p class="lead">随便写写，想到哪儿写到哪儿。</p>
 
       {posts.length === 0 ? (
@@ -30,8 +30,8 @@ const posts = (await getCollection('blog')).sort(
     max-width: 760px;
   }
   .page-title {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 700;
     margin: 0 0 8px;
   }
   .lead {
