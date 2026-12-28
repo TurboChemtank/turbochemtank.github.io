@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, listSolutions, problemInfo, type Solution } from '../../lib/solutions';
+import 'katex/dist/katex.min.css';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  const posts = await listSolutions();
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[index-1], older: posts[index+1] },
+  }));
+}
+interface Props { post: Solution; newer?: Solution; older?: Solution }
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const { platform, number, name } = problemInfo(data.title);
+---
+<Layout title={data.title} description={data.title + ' · 算法题解'} cover={data.cover}>
+  <article class="reader container" id="article">
+    <a href="/solutions/" class="link back"><Icon name="left" size={16}/>所有题解</a>
+    <header>
+      <div class="details">
+        <span>{platform} {number && '#' + number}</span>
+        <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>
+        {data.source && <a href={data.source} target="_blank" rel="noreferrer">知乎原文<Icon name="external" size={15}/></a>}
+      </div>
+      <h1>{name}</h1>
+      {data.tags.length > 0 && <div class="tags">{data.tags.map(tag => <span>{tag}</span>)}</div>}
+    </header>
+    {data.cover && <img class="cover" alt="" src={data.cover} />}
+    <div class="prose"><Content /></div>
+    <a href="#article" class="link top"><Icon name="up" size={16}/>回到顶部</a>
+    <nav class="neighbors" aria-label="相邻题解">
+      {newer && <a href={'/solutions/' + newer.id + '/'}>
+        <span class="link"><Icon name="left" size={16}/>较新一篇</span>
+        {problemInfo(newer.data.title).name}
+      </a>}
+      {older && <a href={'/solutions/' + older.id + '/'} class="older">
+        <span class="link">较早一篇<Icon name="right" size={16}/></span>
+        {problemInfo(older.data.title).name}
+      </a>}
+    </nav>
+  </article>
+</Layout>
+<script>
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'toolbar';
+    toolbar.textContent = pre.dataset.language === 'cpp' ? 'C++' : (pre.dataset.language || 'CODE').toUpperCase();
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = '复制代码';
+    copy.setAttribute('aria-live', 'polite');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+        copy.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        window.getSelection()?.removeAllRanges();
+        window.getSelection()?.addRange(range);
+        copy.textContent = '已选中，请手动复制';
+      }
+      window.setTimeout(() => copy.textContent = '复制代码', 1800);
+    };
+    toolbar.append(copy);
+    pre.before(toolbar);
+  }
+</script>

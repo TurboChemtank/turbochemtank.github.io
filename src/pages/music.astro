@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+<Layout title="音乐">
+  <section class="container music">
+    <svg width="210" viewBox="0 0 120 86" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#84d7ff" d="M13 16h7v-2h7v12h-2v2h-5v-4h5v-6l-10 2v9h-2v2H8v-4h5zM101 28h3v3h3v3h-4v-2h-1v7h-2v2h-5v-4h6z"/>
+      <path fill="#1c2b46" d="M50 9h20v2h7v4h6v5h5v6h4v7h2v20h-2v7h-4v6h-5v5h-6v4h-7v2H50v-2h-7v-4h-6v-5h-5v-6h-4v-7h-2V33h2v-7h4v-6h5v-5h6v-4h7z"/>
+      <g fill="none" stroke="#384d67" stroke-width="2">
+        <circle cx="60" cy="43" r="29"/><circle cx="60" cy="43" r="24"/><circle cx="60" cy="43" r="19"/>
+      </g>
+      <circle cx="60" cy="43" r="14" fill="#ff9d49"/>
+      <circle cx="60" cy="43" r="4" fill="#192c46"/>
+      <path fill="#9caecd" d="M39 22h5v5h-5v5h-5v-5h5zm42 42h-5v-5h5v-5h5v5h-5z"/>
+      <path fill="#ffb543" d="M93 7h3v5h5v3h-5v5h-3v-5h-5v-3h5zM14 56h3v5h5v3h-5v5h-3v-5H9v-3h5z"/>
+    </svg>
+    <h1>音乐</h1>
+    <p>暂时还没有发布音乐内容。</p>
+    <a href="/" class="link"><Icon name="left" size={16}/>返回首页</a>
+  </section>
+</Layout>
+<style>
+  .music { display:grid; justify-items:center; text-align:center; padding-top:clamp(65px,15vh,160px); }
+  h1 { margin:20px 0 10px; font-size:30px; }
+  p { color:var(--muted); }
+  .link { margin-top:32px; color:var(--accent); }
+</style>

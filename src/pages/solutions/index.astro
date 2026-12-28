@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import SolutionCard from '../../components/SolutionCard.astro';
+import { listSolutions, problemInfo } from '../../lib/solutions';
+const posts = await listSolutions();
+const platforms = [...new Set(posts.map(p => problemInfo(p.data.title).platform))];
+---
+<Layout title="做题区">
+  <section class="container archive">
+    <div class="heading">
+      <h1>做题区</h1>
+      <span id="total" aria-live="polite">共 {posts.length} 篇题解</span>
+    </div>
+    <div class="tools">
+      <div class="filters" aria-label="按平台筛选">
+        {['全部', ...platforms].map((platform, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{platform}</button>)}
+      </div>
+      <label>
+        <Icon name="search" size={17}/>
+        <input type="search" aria-label="搜索题解" placeholder="搜索题号、标题或算法…" />
+      </label>
+    </div>
+    <div class="cards">
+      {posts.map(post => <SolutionCard post={post}/>)}
+    </div>
+    <div id="empty" hidden>
+      <p>没找到匹配的题解</p>
+      <button type="button">清除筛选</button>
+    </div>
+    <nav class="pages" aria-label="题解分页"></nav>
+  </section>
+</Layout>
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('.solution-card')];
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const input = document.querySelector<HTMLInputElement>('.tools input')!;
+  const nav = document.querySelector<HTMLElement>('.pages')!;
+  const params = new URLSearchParams(location.search);
+  const limit = 12;
+  let page = Number(params.get('page')) || 1;
+  let platform = filters.find(b => b.textContent === params.get('platform'))?.textContent || '全部';
+  input.value = params.get('q') || '';
+
+  function update() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/);
+    const matches = cards.filter(card => (platform === '全部' || card.dataset.platform === platform)
+        && terms.every(term => card.dataset.search!.includes(term)));
+    const pages = Math.ceil(matches.length / limit);
+    page = Math.max(1, Math.min(Math.floor(page), pages));
+    const shown = new Set(matches.slice((page-1)*limit, page*limit));
+    cards.forEach(card => card.hidden = !shown.has(card));
+    document.querySelector('#total')!.textContent = '共 ' + matches.length + ' 篇题解';
+    document.querySelector<HTMLElement>('#empty')!.hidden = !!matches.length;
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.textContent === platform)));
+    nav.replaceChildren();
+    if (pages > 1) {
+      for (let i = 1; i <= pages; i++) {
+        const button = document.createElement('button');
+        button.textContent = String(i);
+        button.setAttribute('aria-label', '第 ' + i + ' 页');
+        if (page === i) button.setAttribute('aria-current', 'page');
+        button.onclick = () => { page = i; update(); window.scrollTo(0, 0); };
+        nav.append(button);
+      }
+    }
+    const url = new URL(location.pathname, location.origin);
+    if (platform !== '全部') url.searchParams.set('platform', platform);
+    if (input.value) url.searchParams.set('q', input.value);
+    if (page > 1) url.searchParams.set('page', String(page));
+    history.replaceState(null, '', url);
+  }
+  for (const button of filters) button.onclick = () => { platform = button.textContent!; page = 1; update(); };
+  input.oninput = () => { page = 1; update(); };
+  document.querySelector<HTMLButtonElement>('#empty button')!.onclick = () => {
+    platform = '全部'; input.value = ''; update(); input.focus();
+  };
+  update();
+</script>
+<style>
+  .archive { padding-top:44px; }
+  .heading,.tools,.filters,label,.pages { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:32px; }
+  #total { color:var(--muted); font-size:15px; }
+  .tools { justify-content:space-between; margin:25px 0; }
+  .filters { gap:6px; }
+  .filters button, .pages :global(button) { font-size:14px; padding:7px 15px; border-radius:9px; font-weight:600; }
+  button[aria-pressed=true], .pages :global([aria-current]), .filters button:hover, .pages :global(button:hover) { background:var(--accent-soft); color:var(--accent); }
+  label { flex-wrap:nowrap; color:var(--muted); border:1px solid var(--line); border-radius:10px; background:var(--surface); gap:9px; padding:8px 14px; }
+  input { background:transparent; border:none; outline:none; min-width:0; flex:1; color:var(--ink); font-size:14px; padding:0; }
+  label:focus-within { border-color:var(--accent); }
+  #empty { padding:72px 0; color:var(--muted); text-align:center; }
+  #empty button { margin-top:14px; color:var(--accent); }
+  .pages { justify-content:center; gap:8px; margin-top:34px; }
+  @media(max-width:700px){ .tools { margin:18px 0; } label{ width:100%; } .filters button{ padding:7px 10px; } }
+</style>

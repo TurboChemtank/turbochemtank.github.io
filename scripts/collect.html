@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>知乎文章链接收集 · TurboChemtank</title>
+<style>
+body{background:#f2f7ff;color:#162441;font:16px/1.8 system-ui,sans-serif;margin:auto;max-width:640px;padding:8vh 5%}
+main{padding:32px 40px;background:white;border-radius:18px}h1{font-size:26px;margin:0}a{color:#1269bb}strong{display:block;font-size:36px}section{margin:20px 0;padding:30px;border:2px dashed #82aeec;border-radius:12px;text-align:center;background:#f8fbff}small{color:#546581}div{color:#12694b;font-weight:700}
+</style>
+<main>
+<h1>收集知乎文章链接</h1>
+<p>1. 打开 <a target="_blank" rel="noreferrer" href="https://www.zhihu.com/people/128bits128bits/posts">TurboChemtank 的文章列表 ↗</a>，等文章显示后，在页面空白处点一下，按 Ctrl+A，再按 Ctrl+C。</p>
+<p>2. 切回这里，按 Ctrl+V。回到知乎点「下一页」，重复这两步，直到收齐所有文章。</p>
+<section><strong id="count">…</strong><div id="status">在此页面按 Ctrl+V 粘贴列表</div></section>
+<small>已重复的文章会自动跳过。仅在本机保存文章编号，粘贴的其他文字、图片、个人信息均不会保存。</small>
+</main>
+<script>
+const count = document.querySelector('#count'), statusLine = document.querySelector('#status');
+async function update(ids) {
+  try {
+    const resp = await fetch('/ids',ids?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ids)}:{});
+    const data = await resp.json();
+    if(ids) statusLine.textContent = '本次识别到 '+ids.length+' 个链接。请继续复制，直到知乎的最后一页。';
+    count.textContent = '已收到 '+data.count+' 个候选链接';
+  } catch {statusLine.textContent='本机收集服务未连接，请通知我。'}
+}
+update();
+window.addEventListener('paste', event => {
+  event.preventDefault();
+  const html = event.clipboardData.getData('text/html');
+  const text = event.clipboardData.getData('text/plain');
+  const doc = new DOMParser().parseFromString(html,'text/html');
+  const titles = [...doc.querySelectorAll('h2 a[href],h3 a[href],.ContentItem-title a[href]')]
+      .map(a=>a.href).filter(href=>href.includes('zhuanlan.zhihu.com/p/'));
+  const source = titles.length >= 5 ? titles.join('\n') : html+'\n'+text;
+  const ids = [...new Set(Array.from(source.matchAll(/zhuanlan\.zhihu\.com\/p\/(\d{5,22})/gi), m=>m[1]))];
+  if(!ids.length){statusLine.textContent='未找到文章链接，请直接复制知乎网页，或复制文章网址。';return}
+  update(ids);
+});
+</script></html>

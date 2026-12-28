@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SolutionCard from '../components/SolutionCard.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, sections } from '../consts';
+import { listSolutions } from '../lib/solutions';
+import '@fontsource/pixelify-sans/latin-700.css';
+
+const posts = await listSolutions();
+---
+<Layout>
+  <div class="container">
+    <section class="hero">
+      <img class="coast" src="/coast.webp" alt="" fetchpriority="high" width="2172" height="724" />
+      <div class="intro">
+        <h1>{SITE.title}<svg viewBox="0 0 30 32" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#fff" d="M22 1h3v4h4v3h-4v4h-3V8h-4V5h4z"/>
+          <path fill="#ffce49" stroke="#21364d" stroke-width="1.5" d="M9 9h4v6h4v3h4v4h-5v3h-3v6H9v-6H6v-3H1v-4h4v-3h4z"/>
+        </svg></h1>
+        <div class="choices">
+          {sections.map(section => <a href={section.href}><Icon name={section.icon} size={19}/>{section.label}</a>)}
+          <a href={SITE.codeforces} target="_blank" rel="noopener noreferrer">
+            <Icon name="codeforces" size={19}/>
+            Codeforces
+          </a>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="latest">
+      <div class="section-heading">
+        <h2 id="latest">
+          <svg width="28" height="28" viewBox="0 0 28 28" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#21364d" d="M10 1h13v3h-2v3h-2v3h7v3h-3v3h-3v3h-3v3h-3v3h-3v2H6v-4h2v-4h2v-2H3v-4h2V9h2V5h3Z"/>
+            <path fill="#ffce49" d="M12 3h8v1h-2v3h-2v3h-2v2h8v1h-2v3h-3v3h-3v3h-3v2H9v-1h2v-4h2v-4H6v-2h2V9h2V6h2Z"/>
+            <path fill="#ff903a" d="M13 15h5v2h-2v2h-3zm-2 4h3v2h-3z"/>
+          </svg>
+          最新题解
+        </h2>
+        <a class="link" href="/solutions/">全部 {posts.length} 篇 <Icon name="right" size={17}/></a>
+      </div>
+      <div class="cards">
+        {posts.slice(0, 6).map(post => <SolutionCard post={post}/>)}
+      </div>
+    </section>
+  </div>
+</Layout>
+<style>
+  .hero { margin-top:30px; position:relative; overflow:hidden; border-radius:20px; aspect-ratio:3.25; background:#90dfff; color:#142942; }
+  .coast { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:50% 59%; }
+  .intro { position:absolute; left:5.8%; top:40%; transform:translateY(-50%); }
+  h1 { font:700 clamp(32px,4.8vw,61px)/1.12 "Pixelify Sans",monospace; letter-spacing:-.026em; display:flex; align-items:flex-start; gap:10px; }
+  h1 svg { width:.52em; }
+  .choices { display:flex; gap:14px; flex-wrap:wrap; margin-top:27px; }
+  .choices a { padding:9px 21px; display:flex; align-items:center; justify-content:center; gap:9px; background:#fff; border-radius:10px; font-size:15px; font-weight:650; line-height:1.6; box-shadow:0 3px 0 #132d481c; transition:transform .18s; }
+  .choices a:first-child { background:#172b43; color:white; }
+  .choices a:hover { transform:translateY(-2px); }
+  @media(max-width:960px) {
+    .hero { margin-top:22px; aspect-ratio:2.88; }
+    .intro { left:5%; }
+    .choices { margin-top:20px; }
+    .choices a { padding:7px 14px; font-size:14px; }
+  }
+  @media(max-width:700px) {
+    .hero { width:100%; aspect-ratio:auto; height:315px; margin-top:18px; border-radius:15px; background:#94deff; }
+    .coast { top:auto; width:690px; max-width:none; left:auto; height:auto; right:-4%; mask-image:linear-gradient(to bottom,transparent,black 20%); }
+    .intro { transform:none; top:34px; left:6%; }
+    h1 { font-size:clamp(29px,8.3vw,42px); gap:4px; }
+    .choices { gap:9px; margin-top:18px; }
+    .choices a { padding:6px 12px; font-size:13px; gap:5px; }
+  }
+  @media(max-width:440px) {
+    .coast { width:620px; right:-7%; }
+    .choices a { padding-inline:9px; }
+  }
+  @media(max-width:355px) {
+    .choices { gap:6px; }
+    .choices a { padding-inline:7px; font-size:12px; gap:4px; }
+    .choices :global(svg) { width:15px; }
+  }
+</style>

@@ -1,0 +1,31 @@
+{
+  "name": "turbochemtank.github.io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "zhihu:collect": "node scripts/collect.mjs",
+    "zhihu:download": "node scripts/download.mjs",
+    "zhihu:import": "node scripts/import.mjs",
+    "verify": "astro build && node scripts/verify.mjs",
+    "astro": "astro",
+    "deploy": "astro build && gh-pages -d dist --nojekyll"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "astro": "^7.5.3",
+    "katex": "^0.16.0",
+    "parse5": "^8.1.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "playwright": "^1.66.1"
+  }
+}

@@ -1,0 +1,56 @@
+:root {
+  --bg:#fafbfd;
+  --surface:#fff;
+  --ink:#152338;
+  --muted:#657389;
+  --line:#e1e7ef;
+  --soft:#eff4fa;
+  --accent:#1768b3;
+  --accent-soft:#e6f2ff;
+  --font: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#101724;
+  --surface:#182235;
+  --ink:#edf3ff;
+  --muted:#a4b4c9;
+  --line:#2b394e;
+  --soft:#243248;
+  --accent:#86c9ff;
+  --accent-soft:#203c58;
+}
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.7 var(--font); color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; display:flex; min-height:100vh; flex-direction:column; }
+main { flex:1; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3 { line-height:1.35; }
+a { color:inherit; text-decoration:none; }
+button, input, select { font:inherit; color:inherit; }
+button { padding:0; border:none; background:transparent; cursor:pointer; }
+button:disabled { opacity:.38; cursor:default; }
+svg, img { display:block; max-width:100%; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+[hidden] { display:none !important; }
+.container { width:min(1120px, 100% - 80px); margin-inline:auto; }
+.section-heading, .link { display:flex; align-items:center; }
+.section-heading { justify-content:space-between; margin:40px 0 21px; }
+.section-heading h2 { display:flex; gap:11px; align-items:center; font-size:25px; letter-spacing:.3px; }
+.link { gap:6px; color:var(--muted); font-size:14px; font-weight:550; }
+.link:hover { color:var(--accent); }
+.cards { display:grid; gap:24px; grid-template-columns:repeat(3, minmax(0, 1fr)); }
+.tags { display:flex; flex-wrap:wrap; gap:7px; }
+.tags span { font-size:12px; font-weight:500; line-height:1.5; padding:4px 10px; background:var(--soft); color:var(--muted); border-radius:6px; }
+@media(max-width:960px) {
+  .container { width:calc(100% - 48px); }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+}
+@media(max-width:630px) {
+  .container { width:calc(100% - 32px); }
+  .section-heading { margin:28px 0 16px; }
+  .section-heading h2 { font-size:21px; gap:8px; }
+  .cards { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition:none!important; animation:none!important; }
+}
